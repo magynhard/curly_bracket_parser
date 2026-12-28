@@ -9,6 +9,8 @@
 
 > Ruby gem providing a simple parser to replace curly brackets `{{like_this}}` inside strings like URLs, texts, or even files easily.
 
+I also created a JavaScript port for Node.js and browsers named [curly-bracket-parser](https://github.com/magynhard/curly-bracket-parser).
+
 Additional support for built-in filters and custom filters makes them more powerful: `{{example|my_filter}}`
 
 Using [LuckyCase](https://github.com/magynhard/lucky_case), all its case formats are supported as filters by default.
