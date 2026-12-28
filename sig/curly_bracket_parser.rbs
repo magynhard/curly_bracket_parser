@@ -1,0 +1,80 @@
+module CurlyBracketParser
+  VERSION: String
+  VARIABLE_DECODER_REGEX: Regexp
+  VARIABLE_REGEX: Regexp
+  VALID_DEFAULT_FILTERS: Array[String]
+
+  type unresolved_vars_mode = :raise | :keep | :replace
+  type decoded_variable = { name: String, filter: String? }
+
+  def self.parse: (
+    String string,
+    ?Hash[untyped, untyped]? variables,
+    ?Hash[Symbol, untyped]? options,
+    ?unresolved_vars: unresolved_vars_mode?,
+    ?replace_pattern: String?
+  ) -> String
+
+  def self.parse_file: (
+    path path,
+    ?Hash[untyped, untyped]? variables,
+    ?Hash[Symbol, untyped]? options,
+    ?unresolved_vars: unresolved_vars_mode?,
+    ?replace_pattern: String?
+  ) -> String
+
+  def self.parse_file!: (
+    path path,
+    ?Hash[untyped, untyped]? variables,
+    ?Hash[Symbol, untyped]? options,
+    ?unresolved_vars: unresolved_vars_mode?,
+    ?replace_pattern: String?
+  ) -> String
+
+  def self.register_filter: (
+    String | Symbol filter,
+    ?raise_on_exist: bool,
+    ?overwrite: bool
+  ) { (untyped value) -> untyped } -> Proc?
+
+  def self.register_filter!: (
+    String | Symbol filter
+  ) { (untyped value) -> untyped } -> Proc
+
+  def self.unregister_filter: (String | Symbol name) -> bool
+
+  def self.process_filter: (String | Symbol filter, untyped value) -> untyped
+
+  def self.valid_filters: () -> Array[String]
+
+  def self.valid_filter?: (String | Symbol name) -> bool
+
+  def self.register_default_var: (
+    String | Symbol name,
+    ?overwrite: bool
+  ) { () -> untyped } -> Proc
+
+  def self.register_default_var!: (
+    String | Symbol name
+  ) { () -> untyped } -> Proc
+
+  def self.process_default_var: (String | Symbol name) -> untyped
+
+  def self.unregister_default_var: (String | Symbol name) -> bool
+
+  def self.registered_default_vars: () -> Array[String]
+
+  def self.registered_default_var?: (String | Symbol name) -> bool
+
+  def self.decode_variable: (String variable) -> decoded_variable?
+
+  def self.decoded_variables: (String string) -> Array[decoded_variable]
+
+  def self.variables: (String string) -> Array[String]
+
+  def self.any_variable_included?: (String string) -> bool
+
+  def self.includes_one_variable_of: (Array[String | Symbol] variable_names, String string) -> bool
+
+  def self.number_string?: (untyped name) -> bool
+end
